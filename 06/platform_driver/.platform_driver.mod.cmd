@@ -1,0 +1,1 @@
+savedcmd_/home/herbert/Documentos/TPSE2/Praticas/06/platform_driver/platform_driver.mod := printf '%s\n'   platform_driver.o | awk '!x[$$0]++ { print("/home/herbert/Documentos/TPSE2/Praticas/06/platform_driver/"$$0) }' > /home/herbert/Documentos/TPSE2/Praticas/06/platform_driver/platform_driver.mod

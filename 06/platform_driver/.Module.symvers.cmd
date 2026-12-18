@@ -1,0 +1,1 @@
+savedcmd_/home/herbert/Documentos/TPSE2/Praticas/06/platform_driver/Module.symvers :=  scripts/mod/modpost -M -m -a      -o /home/herbert/Documentos/TPSE2/Praticas/06/platform_driver/Module.symvers -T /home/herbert/Documentos/TPSE2/Praticas/06/platform_driver/modules.order -i Module.symvers -e 

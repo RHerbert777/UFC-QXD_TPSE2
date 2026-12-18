@@ -1,0 +1,16 @@
+setenv bootargs "console=ttyO0,115200n8 root=/dev/mmcblk1p1 rw rootwait earlyprintk"
+tftpboot 0x82000000 zImage
+tftpboot 0x88000000 am335x-boneblack.dtb
+bootz 0x82000000 - 0x88000000
+
+**metodo 1: memoria flash
+setenv bootargs "console=ttyO0,115200n8 root=/dev/mmcblk1p1 rw rootwait earlyprintk"
+
+
+setenv tftpargs "setenv bootargs console=ttyO0,115200n8 root=/dev/mmcblk1p1 rw rootwait earlyprintk ip=192.168.7.2:192.168.7.1:192.168.7.1:255.255.255.0::eth0:off"
+
+bootargs
+
+setenv tftpargs 'setenv bootargs console=ttyO0,115200n8 root=/dev/mmcblk1p1 rw rootwait ip=10.4.1.2:255.255.255.0::eth0'
+
+cat /proc/cmdline

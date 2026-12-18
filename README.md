@@ -1,0 +1,1 @@
+Repositorio utilizado na disciplina de Tecnicas de programação para sistemas embarcados 2 (TPSE2), o qual o objetivo é a programação e utilização de linux embarcado, e a placa utulizada na disciplina foi a Beaglebone Black.

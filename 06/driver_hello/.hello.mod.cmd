@@ -1,0 +1,1 @@
+savedcmd_/home/herbert/Documentos/TPSE2/Praticas/06/driver_hello/hello.mod := printf '%s\n'   hello.o | awk '!x[$$0]++ { print("/home/herbert/Documentos/TPSE2/Praticas/06/driver_hello/"$$0) }' > /home/herbert/Documentos/TPSE2/Praticas/06/driver_hello/hello.mod

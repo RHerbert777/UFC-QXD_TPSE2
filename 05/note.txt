@@ -1,0 +1,14 @@
+ip -4 addr show wlan0
+iw dev wlan0 info
+iw dev wlan0 station dump
+ip neigh show dev wlan0
+
+ps | grep hostapd
+ps | grep udhcpd
+
+lsmod | grep -E 'rtl8xxxu|musb|led'
+
+ls -l /etc/init.d/S20usbwifi
+ls -l /etc/init.d/S40wifiap
+
+ls -l /usr/bin/led_daemon

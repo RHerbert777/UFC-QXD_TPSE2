@@ -1,0 +1,51 @@
+mw 0x44e35048 0xaaaa; sleep 1; mw 0x44e35048 0x5555;
+setenv autoload no
+setenv ipaddr 10.4.1.2
+setenv serverip 10.4.1.1
+tftpboot 0x80800000 u-boot.bin
+go 0x80800000
+
+# Variáveis do Cross-Compiler
+export PATH=$PATH:~/x-tools/arm-tpse2-linux-musleabihf/bin
+export ARCH=arm
+export CROSS_COMPILE=arm-tpse2-linux-musleabihf-
+
+# Limpeza e compilação U-Boot
+make distclean
+make am335x_evm_defconfig
+
+make menuconfig
+make xconfig
+make gconfig
+
+make -j$(nproc)
+
+
+# Usb--------------
+
+sudo umount /dev/sdb* 2>/dev/null
+sudo dd if=/dev/zero of=/dev/sdb bs=1M count=16
+
+sudo cfdisk /dev/sdb
+
+# 1. Formata a nova partição recém-criada
+sudo mkfs.vfat -F 32 -S 512 -s 8 -n BOOT /dev/sdb1
+sudo mkfs.vfat -a -F 16 -n BOOT /dev/sdb1
+
+# 2. Monta o cartão num diretório seguro
+mkdir -p ~/mnt_sd
+sudo mount /dev/sdb1 ~/mnt_sd
+
+# 3. Copia o SPL (Regra de Ouro: obrigatório ser o primeiro!)
+sudo cp MLO ~/mnt_sd/
+sync
+
+# 4. Copia o U-Boot moderno renomeando-o para a placa reconhecer
+sudo cp u-boot.img ~/mnt_sd/
+sync
+
+# 5. Desmonta com segurança para gravar os bits finais no silício
+sudo umount ~/mnt_sd
+
+Outros
+sudo wipefs -a /dev/sdb  ---Limpeza

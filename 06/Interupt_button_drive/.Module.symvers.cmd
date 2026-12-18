@@ -1,0 +1,1 @@
+savedcmd_/home/herbert/Documentos/TPSE2/Praticas/06/Interupt_button_drive/Module.symvers :=  scripts/mod/modpost -M -m -a      -o /home/herbert/Documentos/TPSE2/Praticas/06/Interupt_button_drive/Module.symvers -T /home/herbert/Documentos/TPSE2/Praticas/06/Interupt_button_drive/modules.order -i Module.symvers -e 
